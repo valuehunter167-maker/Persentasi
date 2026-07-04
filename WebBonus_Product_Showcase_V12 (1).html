@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebBonus Product Showcase V11</title>
+  <style>
+    :root{
+      --bg:#070b13;
+      --bg-2:#0b1220;
+      --panel:#101827;
+      --panel-2:#0d1628;
+      --glass:rgba(16,24,39,.72);
+      --line:rgba(255,255,255,.08);
+      --text:#f7f8fb;
+      --muted:#9ca9c3;
+      --gold:#f4c64f;
+      --gold-2:#ffdf7a;
+      --gold-soft:rgba(244,198,79,.14);
+      --blue:#73c8ff;
+      --blue-soft:rgba(115,200,255,.12);
+      --green:#38d996;
+      --green-soft:rgba(56,217,150,.14);
+      --red:#ff8585;
+      --red-soft:rgba(255,133,133,.14);
+      --shadow:0 22px 80px rgba(0,0,0,.32);
+      --shadow-soft:0 14px 36px rgba(0,0,0,.18);
+      --radius:28px;
+      --wrap:min(1280px, calc(100vw - 44px));
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(244,198,79,.12), transparent 24%),
+        radial-gradient(circle at 88% 12%, rgba(115,200,255,.10), transparent 22%),
+        linear-gradient(180deg, #050810 0%, #070b13 46%, #0a0f18 100%);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:linear-gradient(rgba(255,255,255,.014) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.014) 1px, transparent 1px);
+      background-size:36px 36px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.75), transparent 85%);
+    }
+    .progress{position:fixed;left:0;top:0;width:100%;height:3px;background:rgba(255,255,255,.05);z-index:100}
+    .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd86f,var(--blue));box-shadow:0 0 20px rgba(244,198,79,.4)}
+    .shell{position:relative;z-index:1}
+    .nav{position:sticky;top:0;z-index:90;padding:16px 0;background:linear-gradient(180deg, rgba(6,9,16,.88), rgba(6,9,16,.45));backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+    .nav-inner{width:var(--wrap);margin:0 auto;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px 18px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(10,15,24,.72);box-shadow:var(--shadow-soft)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a4,#f4c64f 42%,#a97605);color:#101522;font-weight:1000;letter-spacing:-.03em;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset, 0 12px 28px rgba(244,198,79,.25);position:relative;overflow:hidden}
+    .brand-mark::after{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-140%) rotate(10deg);animation:shine 4s ease-in-out infinite}
+    .brand-copy b{display:block;font-size:1.12rem}
+    .brand-copy span{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .nav-links a,.ghost-btn,.pill-select{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:var(--muted);padding:9px 12px;border-radius:999px;font-size:.86rem;font-weight:800;transition:.22s ease;text-decoration:none}
+    .nav-links a:hover,.nav-links a.active,.ghost-btn:hover{color:var(--text);background:rgba(255,255,255,.08);transform:translateY(-1px)}
+    .nav-tools{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+    .pill-select,.ghost-btn{color:var(--text)}
+    .pill-select{outline:none;appearance:none;cursor:pointer}
+    .container{width:var(--wrap);margin:0 auto}
+    section{padding:84px 0;position:relative}
+    .hero{padding-top:48px;min-height:calc(100svh - 94px);display:flex;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--gold-soft);color:var(--gold-2);border:1px solid rgba(244,198,79,.18);font-size:.8rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    h1{font-size:clamp(2.7rem,5.5vw,4.7rem);line-height:1.02;margin:18px 0 16px;letter-spacing:-.045em;max-width:700px}
+    h1 .gold{color:var(--gold-2)}
+    .hero-summary{display:grid;gap:14px;margin-top:24px;max-width:640px}
+    .hero-point{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:.22s ease}
+    .hero-point:hover{transform:translateY(-2px);background:rgba(255,255,255,.05);box-shadow:var(--shadow-soft)}
+    .hero-point .icon{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(244,198,79,.18),rgba(115,200,255,.10));font-size:1rem;flex:0 0 auto}
+    .hero-point b{display:block;font-size:.98rem;margin-bottom:3px}
+    .hero-point span{display:block;color:var(--muted);line-height:1.6;font-size:.93rem}
+    .intro-note{margin-top:20px;color:#d5deef;font-size:.98rem;line-height:1.75;max-width:660px}
+    .preview-stack{display:grid;gap:14px;max-width:700px;margin:0 auto;width:100%}
+    .preview-card{padding:15px 16px;border-radius:28px;background:linear-gradient(180deg, rgba(17,24,39,.92), rgba(9,14,25,.88));border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .preview-card::before{content:"";position:absolute;inset:auto auto 0 -20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, rgba(244,198,79,.18), transparent 70%);pointer-events:none}
+    .preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .preview-title{display:flex;gap:10px;align-items:center}
+    .preview-chip{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#dbe5f9;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+    .window-dots{display:flex;gap:8px}.window-dots span{width:10px;height:10px;border-radius:50%}.window-dots span:nth-child(1){background:#ff8585}.window-dots span:nth-child(2){background:#f4c64f}.window-dots span:nth-child(3){background:#38d996}
+    .preview-title b{font-size:.98rem}
+    .preview-sub{color:var(--muted);font-size:.84rem}
+    .screen-sim{display:grid;grid-template-columns:168px 1fr;gap:12px;min-height:200px;font-size:.94rem}
+    .sidebar{padding:11px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:grid;align-content:start;gap:6px}
+    .side-head{display:flex;align-items:center;gap:8px;padding:6px 2px 10px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:1px}
+    .side-head .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#ffe7a4,#f4c64f 44%,#9d7109);color:#111827;display:grid;place-items:center;font-weight:1000;font-size:.86rem}
+    .side-item{padding:8px 10px;border-radius:14px;color:#cad6eb;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:.2s ease}
+    .side-item small{opacity:.7;font-size:.72rem;font-weight:900;letter-spacing:.04em}
+    .side-item.active{background:linear-gradient(135deg, rgba(244,198,79,.16), rgba(255,255,255,.05));border:1px solid rgba(244,198,79,.22);color:#fff;box-shadow:0 10px 24px rgba(244,198,79,.12)}
+    .panel-body{padding:13px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:grid;gap:12px}
+    .panel-title{display:flex;justify-content:space-between;align-items:start;gap:10px}
+    .panel-title b{font-size:.93rem}
+    .panel-title p{margin:4px 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
+    .mini-tag{padding:6px 9px;border-radius:999px;background:var(--gold-soft);color:var(--gold-2);font-size:.72rem;font-weight:900}
+    .field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .field{padding:10px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .field small{display:block;color:var(--muted);font-size:.67rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+    .field b{font-size:.82rem}
+    .field.long{grid-column:span 3}
+    .upload-row,.metric-row,.status-row,.action-row{display:grid;gap:10px}
+    .upload-row{grid-template-columns:1fr 1fr}
+    .upload-box{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.12);min-height:74px}
+    .upload-box b{display:block;font-size:.79rem;margin-bottom:5px}.upload-box span{display:block;color:var(--muted);font-size:.74rem;line-height:1.45}
+    .status-row{grid-template-columns:1.2fr .7fr .7fr}
+    .status-item,.metric-card,.action-pill{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .status-item b,.metric-card b{display:block;font-size:.84rem;margin-bottom:6px}
+    .status-item span,.metric-card span{display:block;color:var(--muted);font-size:.79rem;line-height:1.45}
+    .metric-row{grid-template-columns:repeat(4,1fr)}
+    .metric-card strong{display:block;font-size:1.28rem;margin-bottom:4px}
+    .metric-card.gold{background:rgba(244,198,79,.08);border-color:rgba(244,198,79,.16)}
+    .metric-card.green{background:rgba(56,217,150,.08);border-color:rgba(56,217,150,.16)}
+    .metric-card.red{background:rgba(255,133,133,.08);border-color:rgba(255,133,133,.16)}
+    .metric-card.blue{background:rgba(115,200,255,.08);border-color:rgba(115,200,255,.16)}
+    .report-chart{padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .bars{display:flex;align-items:flex-end;gap:8px;height:76px;margin:10px 0 18px}
+    .bar{flex:1;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg, rgba(244,198,79,.88), rgba(115,200,255,.45));position:relative}
+    .bar::after{content:attr(data-day);position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;color:var(--muted);font-size:.64rem;font-weight:800}
+    .report-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+    .summary-pill{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .summary-pill strong{display:block;font-size:1rem}.summary-pill span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+    .title-row{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+    .title-row h2{margin:0;font-size:clamp(2rem,3.8vw,3rem);letter-spacing:-.04em}
+    .title-row p{margin:0;max-width:540px;color:var(--muted);line-height:1.72}
+    .overview-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+    .glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow-soft);backdrop-filter:blur(18px) saturate(140%)}
+    .overview-main,.overview-side,.compare-col,.impact-card,.demo-shell,.workflow-hero,.workflow-card,.action-hub,.action-visual,.core-card,.closing-card{padding:24px;border-radius:30px}
+    .overview-points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .point-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:.22s ease}
+    .point-card:hover,.impact-card:hover,.workflow-card:hover,.core-card:hover,.action-group:hover{transform:translateY(-3px);box-shadow:var(--shadow-soft);background:rgba(255,255,255,.055)}
+    .point-card .head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .point-card .head .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(244,198,79,.16), rgba(115,200,255,.10))}
+    .point-card b{font-size:.98rem}.point-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.58}
+    .overview-side .report-box{margin-top:16px;padding:18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .report-box h4{margin:0 0 8px;font-size:1rem}.report-box p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
+    .report-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+    .report-mini .item{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05)}
+    .report-mini strong{display:block;font-size:1.06rem}.report-mini span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .compare-col h3{margin:0 0 16px;font-size:1.5rem}
+    .compare-list{display:grid;gap:12px}
+    .compare-item{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:.22s ease}
+    .compare-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+    .compare-icon{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:1.02rem;font-weight:1000}
+    .compare-col.before .compare-icon{background:rgba(255,133,133,.11);color:#ff9e9e;border:1px solid rgba(255,133,133,.16)}
+    .compare-col.after .compare-icon{background:rgba(56,217,150,.10);color:#7bedbc;border:1px solid rgba(56,217,150,.16)}
+    .compare-item b{display:block;font-size:.96rem;margin-bottom:4px}
+    .compare-item p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.58}
+    .impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .impact-card{position:relative;overflow:hidden}
+    .impact-card::after{content:"";position:absolute;right:-24px;bottom:-24px;width:90px;height:90px;border-radius:28px;background:linear-gradient(135deg, rgba(244,198,79,.14), transparent)}
+    .impact-card .label{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+    .impact-card.efficient .label{background:var(--gold-soft);color:var(--gold-2)}
+    .impact-card.confident .label{background:var(--blue-soft);color:var(--blue)}
+    .impact-card.structured .label{background:rgba(173,140,255,.12);color:#c9b8ff}
+    .impact-card strong{display:block;font-size:1.28rem;margin-bottom:6px}.impact-card p{margin:0;color:var(--muted);line-height:1.58}
+    .demo-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:18px;align-items:start}
+    .step-list{display:grid;gap:10px;max-height:none;overflow:visible;padding-right:0}
+    .step-card{padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:.22s ease}
+    .step-card.active{background:linear-gradient(135deg, rgba(244,198,79,.10), rgba(255,255,255,.04));border-color:rgba(244,198,79,.2);box-shadow:0 12px 26px rgba(244,198,79,.08)}
+    .step-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+    .step-no{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(244,198,79,.12);color:var(--gold-2);font-weight:1000;font-size:.84rem}
+    .step-card h4{margin:0;font-size:.96rem}.step-card p{margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.55}
+    .demo-shell .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+    .counter{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.05);font-size:.82rem;font-weight:900;color:#d8e2f9}
+    .demo-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .icon-btn{width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:var(--text);font-weight:1000;cursor:pointer;transition:.2s ease}
+    .icon-btn:hover,.tiny-toggle:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+    .tiny-toggle{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#d2dced;transition:.2s ease}
+    .demo-screen{position:relative;min-height:500px;border-radius:28px;background:linear-gradient(180deg,#0b1322,#08101d);border:1px solid rgba(255,255,255,.08);padding:16px;overflow:hidden}
+    .demo-frame{position:absolute;inset:16px;opacity:0;transform:translateY(12px) scale(.99);transition:.44s ease}
+    .demo-frame.active{opacity:1;transform:translateY(0) scale(1)}
+    .ui-frame{height:100%;padding:16px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+    .frame-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .frame-head b{font-size:.98rem}.frame-head p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+    .frame-pill{padding:7px 10px;border-radius:999px;font-size:.74rem;font-weight:900}
+    .frame-pill.gold{background:var(--gold-soft);color:var(--gold-2)}.frame-pill.blue{background:var(--blue-soft);color:var(--blue)}.frame-pill.green{background:var(--green-soft);color:#7bedbc}
+    .frame-screen{display:grid;grid-template-columns:170px 1fr;gap:14px;min-height:400px}
+    .frame-sidebar{padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);display:grid;align-content:start;gap:8px}
+    .frame-content{padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);display:grid;gap:10px}
+    .frame-menu{padding:9px 10px;border-radius:14px;font-size:.8rem;font-weight:800;color:#cad6eb}
+    .frame-menu.active{background:linear-gradient(135deg, rgba(244,198,79,.14), rgba(255,255,255,.04));border:1px solid rgba(244,198,79,.18);color:#fff}
+    .frame-card{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .frame-card b{display:block;font-size:.86rem;margin-bottom:5px}.frame-card p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.5}
+    .frame-form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.frame-form .frame-card.full{grid-column:span 2}
+    .frame-history{display:grid;gap:10px}
+    .history-row{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);align-items:center}
+    .status-badge{padding:5px 8px;border-radius:999px;font-size:.66rem;font-weight:900;text-align:center;letter-spacing:.02em}
+    .status-badge.pending{background:var(--gold-soft);color:var(--gold-2)} .status-badge.process{background:var(--blue-soft);color:var(--blue)} .status-badge.approved{background:var(--green-soft);color:#7bedbc} .status-badge.rejected{background:var(--red-soft);color:#ffa4a4}
+    .comment-stack{display:grid;gap:10px;margin-top:12px}
+    .chat{padding:11px 13px;border-radius:16px;max-width:84%;font-size:.78rem;line-height:1.56}
+    .chat.user{background:rgba(255,255,255,.06)} .chat.admin{margin-left:auto;background:linear-gradient(135deg, rgba(115,200,255,.18), rgba(244,198,79,.12))}
+    .workflow-hero{overflow:hidden;position:relative}
+    .workflow-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(244,198,79,.12), transparent 32%), radial-gradient(circle at bottom left, rgba(115,200,255,.08), transparent 28%)}
+    .workflow-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+    .workflow-card{position:relative;transition:.24s ease;min-height:220px}
+    .workflow-card::after{content:"";position:absolute;right:-10px;top:50%;width:22px;height:2px;background:linear-gradient(90deg, rgba(244,198,79,.35), rgba(115,200,255,.35))}
+    .workflow-card:last-child::after{display:none}
+    .workflow-card b{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg, rgba(244,198,79,.14), rgba(115,200,255,.10));color:var(--gold-2);font-size:1rem;margin-bottom:12px}
+    .workflow-card h4{margin:0 0 8px;font-size:1.02rem}.workflow-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.62}
+    .action-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+    .action-hub,.action-visual,.core-card,.closing-card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+    .action-hub .group{display:grid;gap:14px}
+    .action-group{padding:16px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:.22s ease}
+    .action-group h4{margin:0 0 10px;font-size:1rem;display:flex;align-items:center;gap:10px}
+    .action-group ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .action-group li{display:flex;gap:10px;align-items:flex-start;color:#dbe4f5;font-size:.87rem;line-height:1.56}
+    .action-group li span{color:var(--gold-2)}
+    .action-visual .visual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+    .visual-box{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);min-height:140px;transition:.22s ease}
+    .visual-box:hover{transform:translateY(-3px)}
+    .visual-box .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .visual-box .head b{font-size:.94rem}.visual-box p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.55}
+    .mini-metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mini-metrics span{padding:7px 9px;border-radius:999px;background:rgba(255,255,255,.05);font-size:.74rem;color:#dce6f9;font-weight:900}
+    .core-layout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+    .core-card{position:relative;overflow:hidden}
+    .core-card::before{content:"";position:absolute;right:-24px;top:-24px;width:110px;height:110px;border-radius:30px;background:linear-gradient(135deg, rgba(244,198,79,.10), transparent)}
+    .core-card .k{display:inline-flex;padding:8px 11px;border-radius:999px;font-size:.73rem;font-weight:900;letter-spacing:.04em;text-transform:none;margin-bottom:12px}
+    .core-card:nth-child(1) .k{background:var(--gold-soft);color:var(--gold-2)}
+    .core-card:nth-child(2) .k{background:var(--blue-soft);color:var(--blue)}
+    .core-card:nth-child(3) .k{background:rgba(173,140,255,.12);color:#c9b8ff}
+    .core-card b{display:block;font-size:1.08rem;margin-bottom:8px}.core-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.64}
+    .closing-card{padding:30px 28px;position:relative;overflow:hidden;background:linear-gradient(135deg, rgba(244,198,79,.12), rgba(255,255,255,.04), rgba(115,200,255,.08))}
+    .closing-card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:52px;background:radial-gradient(circle, rgba(244,198,79,.18), transparent 70%)}
+    .closing-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+    .closing-copy h2{margin:0 0 16px;font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.04em}
+    .closing-copy p{margin:0;color:#dce6f7;line-height:1.76;font-size:1rem;max-width:760px}
+    .closing-badges{display:grid;gap:14px}
+    .closing-pill{padding:17px 18px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);display:block;gap:10px;transition:.22s ease}
+    .closing-pill:hover{transform:translateX(4px)}
+    .closing-pill b{display:block;font-size:.95rem;margin-bottom:6px}.closing-pill span{display:block;color:var(--muted);font-size:.82rem;line-height:1.55}
+    
+    #overview .title-row h2{color:#ffd86f}
+    #user .title-row h2{color:#82d6ff}
+    #demo .title-row h2{color:#8ff0c3}
+    #admin .title-row h2{color:#d8bcff}
+    #workflow .title-row h2{color:#ffe59e}
+    #actions .title-row h2{color:#89d1ff}
+    #value .title-row h2{color:#f4c64f}
+    .report-chart{padding:12px 12px 14px;border-radius:16px}
+    .bars{width:72%;max-width:220px;margin:10px auto 18px;height:62px}
+    .metric-row{grid-template-columns:repeat(4,1fr)}
+    .metric-card{padding:11px 12px}
+    .metric-card strong{font-size:1.12rem}
+    .metric-card.green strong,.status-badge.approved{color:#8ef0bf}
+    .metric-card.red strong,.status-badge.rejected{color:#ffb0b0}
+    .metric-card.blue strong,.status-badge.process{color:#8ed9ff}
+    .demo-frame[data-frame="3"] .ui-frame{padding:13px}
+    .demo-frame[data-frame="3"] .frame-screen{grid-template-columns:145px 1fr;gap:12px}
+    .demo-frame[data-frame="3"] .frame-content{gap:8px}
+    .demo-frame[data-frame="3"] .history-row{padding:8px 10px}
+    .demo-frame[data-frame="4"] .frame-card p{font-size:.84rem;color:#e7eefc;line-height:1.65}
+    .demo-frame[data-frame="4"] .frame-card b{font-size:.9rem}
+    .chat.user{background:rgba(255,255,255,.08);color:#f7fbff}
+    .chat.admin{margin-left:auto;background:linear-gradient(135deg, rgba(115,200,255,.24), rgba(244,198,79,.18));color:#fff}
+    .comment-title{color:#fff;background:rgba(115,200,255,.12);border-color:rgba(115,200,255,.18)}
+    .workflow-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);box-shadow:var(--shadow-soft)}
+
+    .chat.user,.chat.admin{color:#111827}
+    .chat.user{background:#f8fbff}
+    .chat.admin{background:linear-gradient(135deg,#fff4cf,#eaf6ff)}
+    .final-signoff{margin-top:26px;display:grid;justify-items:center;gap:10px}
+    .final-logo{width:92px;height:92px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a4,#f4c64f 42%,#9d7109);color:#111827;font-size:2rem;font-weight:1000;letter-spacing:-.04em;box-shadow:0 18px 40px rgba(244,198,79,.24)}
+    .final-team{font-size:1rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#f7fbff}
+    .final-thanks{font-size:.92rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2)}
+
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    
+    .comment-title{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);font-size:.72rem;font-weight:900;color:#dbe5f9;margin-top:14px}
+    .flow-diagram{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .flow-diagram::before{content:"";position:absolute;left:22%;right:22%;top:50%;height:1px;background:linear-gradient(90deg, rgba(244,198,79,.22), rgba(115,200,255,.25));z-index:0}
+    .flow-diagram::after{content:"";position:absolute;top:18%;bottom:18%;left:50%;width:1px;background:linear-gradient(180deg, rgba(244,198,79,.22), rgba(115,200,255,.25));z-index:0}
+    .flow-node{position:relative;z-index:1;padding:18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);min-height:152px;transition:.22s ease}
+    .flow-node:hover{transform:translateY(-3px);box-shadow:var(--shadow-soft)}
+    .flow-node .mini{display:inline-flex;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.05);font-size:.72rem;font-weight:900;color:#dbe6f9;margin-bottom:10px}
+    .flow-node b{display:block;font-size:1rem;margin-bottom:6px}
+    .flow-node p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.55}
+    .hl-gold{color:var(--gold-2)} .hl-blue{color:var(--blue)} .hl-green{color:#7bedbc}
+    .closing-list{display:grid;gap:10px}
+    .closing-line{padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start}
+    .closing-line b{color:#fff;font-size:.9rem}
+    .closing-line span{color:#dbe6f8;font-size:.92rem;line-height:1.58}
+    .thanks-note{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:#e6eefc;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.84rem}
+    @media (max-width:860px){ .flow-diagram{grid-template-columns:1fr}.flow-diagram::before,.flow-diagram::after{display:none}.closing-line{grid-template-columns:1fr} }
+
+    @keyframes shine{0%,100%{transform:translateX(-140%) rotate(10deg)}55%{transform:translateX(140%) rotate(10deg)}}
+    @media (max-width:1200px){
+      .hero-grid,.overview-grid,.action-layout,.closing-wrap{grid-template-columns:1fr}
+      .screen-sim,.frame-screen{grid-template-columns:1fr}
+      .metric-row,.field-grid,.workflow-track,.core-layout,.impact-grid,.report-mini{grid-template-columns:repeat(2,1fr)}
+      .demo-grid{grid-template-columns:1fr}
+      .step-list{max-height:none}
+      .workflow-card::after{display:none}
+    }
+    @media (max-width:860px){
+      .nav-inner{flex-direction:column;align-items:flex-start;border-radius:24px}
+      .nav-links{justify-content:flex-start}
+      .nav-tools{width:100%}
+      .nav-tools .pill-select,.nav-tools .ghost-btn{flex:1}
+      .hero{min-height:auto}
+      .compare-grid,.impact-grid,.core-layout,.metric-row,.field-grid,.overview-points,.action-visual .visual-grid,.workflow-track,.status-row,.upload-row,.report-summary{grid-template-columns:1fr}
+      .field.long{grid-column:span 1}
+      .history-row{grid-template-columns:1fr}
+      .tabless{grid-template-columns:1fr}
+    }
+  
+
+    /* ===================== V9 POLISH: real-panel preview + premium scroll ===================== */
+    .nav{padding:10px 0!important}
+    .nav-inner{width:min(1360px,calc(100vw - 34px))!important;padding:10px 14px!important;border-radius:26px!important;gap:12px!important}
+    .brand-mark{width:40px!important;height:40px!important;border-radius:14px!important}
+    .brand-copy b{font-size:1rem!important}.brand-copy span{font-size:.67rem!important;letter-spacing:.16em!important}
+    .nav-links{gap:5px!important;flex:1!important;justify-content:center!important;flex-wrap:nowrap!important;overflow:hidden!important}
+    .nav-links a{padding:9px 10px!important;font-size:.78rem!important;white-space:nowrap!important}
+    .nav-tools{flex:0 0 auto!important}.pill-select{padding:9px 12px!important;font-size:.78rem!important}
+    .hero{padding-top:26px!important;min-height:auto!important;padding-bottom:56px!important}
+    .hero-grid{grid-template-columns:.92fr 1.08fr!important;gap:26px!important;align-items:center!important}
+    h1{font-size:clamp(2.25rem,4.5vw,4rem)!important;margin:14px 0 12px!important}
+    .intro-note{font-size:.94rem!important;margin-top:10px!important}.hero-summary{gap:10px!important;margin-top:16px!important}.hero-point{padding:12px 14px!important}.hero-point .icon{width:32px!important;height:32px!important;border-radius:11px!important}.hero-point b{font-size:.92rem!important}.hero-point span{font-size:.84rem!important;line-height:1.48!important}
+    .preview-stack{gap:12px!important;align-self:center!important}.preview-card{padding:13px!important;border-radius:26px!important;background:linear-gradient(180deg,rgba(247,251,255,.98),rgba(235,244,255,.95))!important;color:#0f172a!important;border:1px solid rgba(148,163,184,.30)!important;box-shadow:0 22px 58px rgba(15,23,42,.18)!important}.preview-card::before{background:radial-gradient(circle,rgba(79,70,229,.08),transparent 72%)!important}
+    .preview-title b,.panel-title b,.field b,.upload-box b,.metric-card b,.metric-card strong,.report-chart b,.summary-pill strong{color:#0f172a!important}.preview-sub,.panel-title p,.field small,.upload-box span,.metric-card span,.summary-pill span{color:#64748b!important}.preview-chip{background:linear-gradient(135deg,#4f46e5,#06b6d4)!important;color:#fff!important;box-shadow:0 10px 22px rgba(79,70,229,.20)!important}.screen-sim{grid-template-columns:180px 1fr!important;gap:12px!important;min-height:196px!important}.sidebar{background:rgba(240,248,255,.92)!important;border:1px solid rgba(148,163,184,.25)!important;border-radius:20px!important;padding:11px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important}.side-head{padding:6px 4px 10px!important;margin-bottom:2px!important}.side-head .logo{background:linear-gradient(135deg,#fff0b8,#f4c64f 45%,#b98509)!important;color:#111827!important}.side-item{padding:8px 10px!important;border-radius:13px!important;color:#475569!important;font-size:.75rem!important}.side-item.active{background:linear-gradient(135deg,#4f46e5,#06b6d4)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 12px 26px rgba(79,70,229,.22)!important}.panel-body{background:rgba(255,255,255,.78)!important;border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important;padding:12px!important;gap:10px!important}.field-grid{gap:8px!important}.field{background:rgba(248,250,252,.82)!important;border:1px solid rgba(203,213,225,.70)!important;border-radius:13px!important;padding:9px!important}.field small{font-size:.62rem!important;margin-bottom:4px!important}.field b{font-size:.78rem!important}.upload-row{gap:8px!important}.upload-box{background:rgba(248,250,252,.80)!important;border:1px dashed rgba(148,163,184,.70)!important;border-radius:14px!important;padding:10px!important;min-height:auto!important}.upload-box b{font-size:.76rem!important}.upload-box span{font-size:.70rem!important}.metric-row{gap:8px!important}.metric-card{background:rgba(248,250,252,.85)!important;border:1px solid rgba(203,213,225,.65)!important;border-radius:13px!important;padding:9px!important}.metric-card b{font-size:.68rem!important}.metric-card strong{font-size:1rem!important}.metric-card span{font-size:.65rem!important}.report-chart{background:rgba(248,250,252,.85)!important;border:1px solid rgba(203,213,225,.65)!important;border-radius:16px!important;padding:10px!important;color:#0f172a!important}.bars{height:72px!important;margin-top:8px!important}.bar{border-radius:10px 10px 4px 4px!important}.report-summary{gap:8px!important;margin-top:8px!important}.summary-pill{background:#fff!important;border:1px solid rgba(203,213,225,.65)!important;border-radius:13px!important;padding:9px!important}.summary-pill strong{font-size:.78rem!important}.summary-pill span{font-size:.66rem!important}
+
+    #demo .demo-grid{grid-template-columns:.65fr 1.35fr!important;gap:18px!important;align-items:stretch!important}.step-list{display:grid!important;grid-template-rows:repeat(5,1fr)!important;gap:8px!important;max-height:none!important;overflow:visible!important;padding-right:0!important}.step-card{padding:12px!important;border-radius:17px!important}.step-no{width:26px!important;height:26px!important;border-radius:9px!important;font-size:.76rem!important}.step-card h4{font-size:.86rem!important}.step-card p{font-size:.74rem!important;line-height:1.42!important;margin-top:4px!important}.step-top{margin-bottom:5px!important}.demo-shell{padding:16px!important;border-radius:26px!important}.demo-screen{min-height:520px!important;border-radius:24px!important;background:linear-gradient(180deg,rgba(247,251,255,.98),rgba(235,244,255,.95))!important;border:1px solid rgba(148,163,184,.30)!important;color:#0f172a!important}.ui-frame{background:rgba(255,255,255,.72)!important;border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important;padding:14px!important}.frame-head b,.frame-card b,.history-row b{color:#0f172a!important}.frame-head p,.frame-card p,.history-row span{color:#64748b!important}.frame-screen{grid-template-columns:165px 1fr!important;gap:12px!important;min-height:410px!important}.frame-sidebar,.frame-content,.frame-card{background:rgba(248,250,252,.78)!important;border:1px solid rgba(203,213,225,.62)!important}.frame-sidebar{border-radius:17px!important;padding:11px!important}.frame-menu{color:#475569!important;font-size:.74rem!important;padding:8px 9px!important}.frame-menu.active{background:linear-gradient(135deg,#4f46e5,#06b6d4)!important;color:#fff!important;border-color:transparent!important}.frame-card{border-radius:14px!important;padding:10px!important}.frame-card b{font-size:.78rem!important}.frame-card p{font-size:.71rem!important}.history-row{background:#fff!important;border:1px solid rgba(203,213,225,.72)!important;color:#0f172a!important}.chat{color:#0f172a!important}.chat.user{background:#fff!important;border:1px solid rgba(203,213,225,.72)!important}.chat.admin{background:linear-gradient(135deg,rgba(219,234,254,.90),rgba(254,243,199,.82))!important;border:1px solid rgba(147,197,253,.40)!important}.counter,.tiny-toggle,.icon-btn{background:rgba(255,255,255,.07)!important}
+
+    #actions .title-row h2::after,#value .title-row h2::after,#closing h2::after{content:"";display:block;width:88px;height:3px;margin-top:14px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--blue));box-shadow:0 0 18px rgba(244,198,79,.22)}
+    .action-visual .visual-grid{grid-template-columns:repeat(4,1fr)!important;position:relative!important;gap:12px!important}.action-visual .visual-grid::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:2px;background:linear-gradient(90deg,rgba(244,198,79,.45),rgba(115,200,255,.55),rgba(56,217,150,.35));z-index:0}.visual-box{position:relative!important;z-index:1!important;min-height:170px!important}.visual-box .head span{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:7px 10px!important;min-width:68px!important;border-radius:999px!important;background:linear-gradient(135deg,#f4c64f,#73c8ff)!important;color:#07111f!important;font-size:.72rem!important;font-weight:1000!important;box-shadow:0 10px 22px rgba(244,198,79,.16)!important}
+    .core-card{min-height:260px!important}.core-card b{font-size:1.22rem!important}.core-card p{font-size:.94rem!important}.core-layout{gap:18px!important}.closing-card{padding:34px!important}.closing-wrap{grid-template-columns:1.05fr .95fr!important}.closing-copy h2{font-size:clamp(1.95rem,3.7vw,2.85rem)!important;line-height:1.1!important}.closing-copy p{display:grid!important;gap:12px!important;max-width:none!important}.closing-split{display:block;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);color:#dce6f7}.closing-split b{color:var(--gold-2);font-size:1.02rem}.closing-pill{align-items:flex-start!important;gap:8px!important;padding:18px!important}.closing-pill b{display:block!important;margin-bottom:7px!important;font-size:1.02rem!important;color:#fff!important}.closing-pill span{display:block!important;color:#aebbd2!important;font-size:.86rem!important;line-height:1.52!important}.closing-pill>span:last-child{display:none!important}
+    @media(max-width:1180px){.hero-grid,#demo .demo-grid,.closing-wrap{grid-template-columns:1fr!important}.preview-stack{max-width:920px;margin:0 auto}.action-visual .visual-grid{grid-template-columns:repeat(2,1fr)!important}.action-visual .visual-grid::before{display:none}.nav-links{flex-wrap:wrap!important;justify-content:flex-start!important}.screen-sim,.frame-screen{grid-template-columns:1fr!important}.demo-screen{min-height:660px!important}}
+    @media(max-width:740px){.field-grid,.metric-row,.upload-row,.action-visual .visual-grid{grid-template-columns:1fr!important}.demo-screen{min-height:780px!important}.nav-inner{align-items:flex-start!important}.nav-tools{width:100%!important}.pill-select{width:100%!important}}
+
+  </style>
+</head>
+<body>
+<div class="progress"><span id="bar"></span></div>
+<div class="shell">
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">IX</div>
+      <div class="brand-copy"><b>WebBonus</b><span>Product Showcase V11</span></div>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#intro">Intro</a>
+      <a href="#overview">Overview</a>
+      <a href="#user">User</a>
+      <a href="#demo">Demo Flow</a>
+      <a href="#admin">Admin</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#actions">Actions</a>
+      <a href="#value">Core Value</a>
+      <a href="#closing">Closing</a>
+    </nav>
+    <div class="nav-tools">
+      <select class="pill-select" id="langSwitch"><option value="id">Indonesia</option><option value="zh">繁體中文</option></select>
+      
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero" id="intro">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="heroEyebrow">Internal claim management platform</span>
+      <h1><span data-i18n="heroTitle1">WebBonus menghubungkan</span><br><span class="gold" data-i18n="heroTitle2">user, admin, dan proses HQ</span></h1>
+      <div class="intro-note" data-i18n="heroIntro">WebBonus adalah panel digital yang menghubungkan user, admin, dan proses HQ dalam satu alur kerja.</div>
+      <div class="hero-summary">
+        <div class="hero-point"><div class="icon">🧾</div><div><b data-i18n="heroP1T">Claim lebih terarah</b><span data-i18n="heroP1D">Form bonus, upload bukti, remarks, dan history claim berada di satu panel.</span></div></div>
+        <div class="hero-point"><div class="icon">📡</div><div><b data-i18n="heroP2T">Status lebih jelas</b><span data-i18n="heroP2D">User dapat melihat pending, on process, approved, rejected, sampai hasil HQ secara lebih cepat.</span></div></div>
+        <div class="hero-point"><div class="icon">🛡️</div><div><b data-i18n="heroP3T">Admin lebih terkontrol</b><span data-i18n="heroP3D">Ada review, remarks, comment, processed by, dan submit HQ dari panel admin.</span></div></div>
+        <div class="hero-point"><div class="icon">📊</div><div><b data-i18n="heroP4T">Siap dipantau & diringkas</b><span data-i18n="heroP4D">Dashboard admin membantu melihat jumlah claim, approved, rejected, serta nilai approval harian.</span></div></div>
+      </div>
+    </div>
+
+    <div class="preview-stack reveal">
+      <article class="preview-card">
+        <div class="preview-header">
+          <div class="preview-title"><div class="window-dots"><span></span><span></span><span></span></div><div><b data-i18n="previewUserTitle">User Panel Preview</b><div class="preview-sub" data-i18n="previewUserSub">Claim Bonus aktif — bukan Home</div></div></div>
+          <span class="preview-chip">Claim Bonus</span>
+        </div>
+        <div class="screen-sim">
+          <aside class="sidebar">
+            <div class="side-head"><div class="logo">IX</div><div><b style="font-size:.9rem">User Portal</b><div style="color:var(--muted);font-size:.74rem">Claim Bonus Project</div></div></div>
+            <div class="side-item"><span>Home</span></div>
+            <div class="side-item active"><span>Claim Bonus</span><small>active</small></div>
+            <div class="side-item"><span>Claim History</span></div>
+            <div class="side-item"><span>Language</span></div>
+            <div class="side-item"><span>View Mode</span></div>
+          </aside>
+          <div class="panel-body">
+            <div class="panel-title"><div><b data-i18n="userPreviewFormTitle">CLAIM BONUS PANEL</b><p data-i18n="userPreviewFormDesc">Field pengisian lebih terarah sesuai bonus yang dipilih.</p></div><span class="mini-tag">Live form</span></div>
+            <div class="field-grid">
+              <div class="field"><small>Form</small><b>Claim Bonus</b></div>
+              <div class="field"><small>Akun Member</small><b>SOYA21</b></div>
+              <div class="field"><small>Kode Agen</small><b>DW32</b></div>
+              <div class="field long"><small>Tipe Bonus</small><b>體驗金-完善資料 / Bonus percobaan 28</b></div>
+              <div class="field long"><small>Remarks</small><b>claim 28 dulu TQ</b></div>
+            </div>
+            <div class="upload-row">
+              <div class="upload-box"><b data-i18n="userPreviewUpload1">Detail bonus lebih terarah</b><span data-i18n="userPreviewUpload1d">Field akan menyesuaikan jenis bonus, sehingga pengisian Welcome Bonus tidak terlihat membingungkan.</span></div>
+              <div class="upload-box"><b data-i18n="userPreviewUpload2">Catatan & comment</b><span data-i18n="userPreviewUpload2d">User dapat meninggalkan catatan, lalu menerima balasan dari admin langsung dari panel.</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="preview-card">
+        <div class="preview-header">
+          <div class="preview-title"><div class="window-dots"><span></span><span></span><span></span></div><div><b data-i18n="previewAdminTitle">Admin Panel Preview</b><div class="preview-sub" data-i18n="previewAdminSub">Dashboard & report — sidebar sesuai panel admin</div></div></div>
+          <span class="preview-chip">Dashboard</span>
+        </div>
+        <div class="screen-sim">
+          <aside class="sidebar">
+            <div class="side-head"><div class="logo">IX</div><div><b style="font-size:.9rem">Admin Panel</b><div style="color:var(--muted);font-size:.74rem">Dashboard + Claim Management</div></div></div>
+            <div class="side-item active"><span>Dashboard</span><small>report</small></div>
+            <div class="side-item"><span>Claim Management</span></div>
+            <div class="side-item"><span>Submit HQ</span></div>
+            <div class="side-item"><span>Owner Control</span></div>
+          </aside>
+          <div class="panel-body">
+            <div class="panel-title"><div><b data-i18n="adminPreviewTitle">Operational Report Summary</b><p data-i18n="adminPreviewDesc">Sidebar dashboard dapat menampilkan ringkasan harian dan nilai claim yang sudah diproses.</p></div><span class="mini-tag">Live metrics</span></div>
+            <div class="metric-row">
+              <div class="metric-card gold"><b>Total Claim</b><strong>184</strong><span>Today</span></div>
+              <div class="metric-card green"><b>Approved</b><strong>128</strong><span>Claim approved</span></div>
+              <div class="metric-card red"><b>Rejected</b><strong>21</strong><span>Claim rejected</span></div>
+              <div class="metric-card blue"><b>On Process</b><strong>29</strong><span>Claim on process</span></div>
+            </div>
+            <div class="report-chart">
+              <b data-i18n="reportChartTitle">Daily claim activity</b>
+              <div class="bars">
+                <div class="bar" data-day="M" style="height:48%"></div>
+                <div class="bar" data-day="T" style="height:65%"></div>
+                <div class="bar" data-day="W" style="height:54%"></div>
+                <div class="bar" data-day="T" style="height:88%"></div>
+                <div class="bar" data-day="F" style="height:72%"></div>
+              </div>
+              <div class="report-summary">
+                <div class="summary-pill"><strong>On Process</strong><span>29 claim sedang diproses</span></div>
+                <div class="summary-pill"><strong>Processed By</strong><span>ST I8 • ST I5 • ST I7</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="container">
+    <div class="title-row reveal"><div><span class="eyebrow" data-i18n="overviewEyebrow">Overview</span><h2 data-i18n="overviewTitle">Keunggulan WEBBONUS</h2></div><p data-i18n="overviewDesc">Fokus project ini bukan hanya memindahkan form ke panel, tapi merapikan alur submit, memperjelas status, dan memberi kontrol lebih baik untuk user maupun admin.</p></div>
+    <div class="overview-grid">
+      <div class="overview-main glass reveal">
+        <div class="overview-points">
+          <div class="point-card"><div class="head"><div class="ico">🎯</div><b data-i18n="ov1t">Input lebih terarah</b></div><p data-i18n="ov1d">Bukan “lebih standar” dalam arti umum, tapi field dibuat lebih tepat sesuai kategori bonus sehingga user tidak mudah salah isi.</p></div>
+          <div class="point-card"><div class="head"><div class="ico">🧭</div><b data-i18n="ov2t">History & status lebih jelas</b></div><p data-i18n="ov2d">Claim History menampilkan apa yang pernah di-claim, statusnya, serta action admin dan HQ yang terkait.</p></div>
+          <div class="point-card"><div class="head"><div class="ico">💬</div><b data-i18n="ov3t">Ada comment & remarks</b></div><p data-i18n="ov3d">Komunikasi user-admin tidak tercecer karena comment dan remarks dapat terbaca dari panel.</p></div>
+          <div class="point-card"><div class="head"><div class="ico">⚙️</div><b data-i18n="ov4t">Admin process lebih terkontrol</b></div><p data-i18n="ov4d">Ada processed by, review detail, approve/reject, on process, serta submit HQ dalam satu alur.</p></div>
+        </div>
+      </div>
+      <div class="overview-side glass reveal">
+        <span class="eyebrow" style="font-size:.74rem" data-i18n="overviewSideEyebrow">Dashboard report</span>
+        <div class="report-box">
+          <h4 data-i18n="overviewReportTitle">Panel admin juga dapat menjadi dasar report</h4>
+          <p data-i18n="overviewReportDesc">Melalui halaman dashboard di admin sidebar, sistem dapat merangkum claim per hari, jumlah approved/rejected, claim on process, dan total nilai yang berhasil di-approve.</p>
+          <div class="report-mini">
+            <div class="item"><strong>Approved</strong><span data-i18n="or1">Jumlah claim yang berhasil diproses</span></div>
+            <div class="item"><strong>Rejected</strong><span data-i18n="or2">Jumlah claim yang ditolak</span></div>
+            <div class="item"><strong>On Process</strong><span data-i18n="or3">Claim yang masih berjalan</span></div>
+            <div class="item"><strong>Total Claim</strong><span data-i18n="or4">Total claim yang tercatat pada dashboard</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="user">
+  <div class="container">
+    <div class="title-row reveal"><div><span class="eyebrow" data-i18n="userEyebrow">POV user</span><h2 data-i18n="userTitle">Kelebihan panel user terlihat jelas saat dibandingkan dengan cara manual</h2></div><p data-i18n="userDesc">Dari sisi user, nilai utama panel ini adalah input yang lebih mudah, history yang jelas, dan status yang tidak lagi membingungkan.</p></div>
+    <div class="compare-grid">
+      <div class="compare-col before glass reveal">
+        <h3 data-i18n="userBeforeTitle">Sebelum WebBonus</h3>
+        <div class="compare-list">
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ub1t">Apply manual lebih ribet</b><p data-i18n="ub1d">User harus isi form manual dan lebih sering bingung detail apa yang perlu dimasukkan.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ub2t">Tidak ada history claim</b><p data-i18n="ub2d">Setelah apply, user tidak punya halaman yang rapi untuk melihat claim sebelumnya.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ub3t">Status tidak transparan</b><p data-i18n="ub3d">Berhasil apply atau tidak, diproses atau tidak, user sering tidak tahu dengan pasti.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ub4t">Cek HQ tidak efisien</b><p data-i18n="ub4d">Harus buka beberapa file berat hanya untuk melihat apakah nota sudah approved atau belum.</p></div></div>
+        </div>
+      </div>
+      <div class="compare-col after glass reveal">
+        <h3 data-i18n="userAfterTitle">Sesudah WebBonus</h3>
+        <div class="compare-list">
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="ua1t2">Panel lebih mudah digunakan</b><p data-i18n="ua1d2">Tipe bonus, detail bonus, upload foto, dan remarks sudah diarahkan dari panel.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="ua2t2">Claim History lebih jelas</b><p data-i18n="ua2d2">User dapat melihat apa saja yang pernah di-claim dari satu halaman.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="ua3t2">Status realtime lebih mudah dipahami</b><p data-i18n="ua3d2">Pending, on process, approved, rejected, sampai HQ result dapat terlihat lebih cepat.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="ua4t2">Ada comment user ↔ admin</b><p data-i18n="ua4d2">Jika ada revisi atau tindak lanjut, komunikasi bisa terbaca langsung di panel.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="impact-grid reveal">
+      <div class="impact-card efficient glass"><span class="label">Lebih efisien</span><strong data-i18n="uImpact1T">Waktu cek status jauh berkurang</strong><p data-i18n="uImpact1D">User tidak perlu lagi bolak-balik membuka file lain hanya untuk memastikan nota sudah diproses atau belum.</p></div>
+      <div class="impact-card confident glass"><span class="label">Lebih yakin</span><strong data-i18n="uImpact2T">Setiap claim punya jejak yang jelas</strong><p data-i18n="uImpact2D">User bisa merasa lebih aman karena tahu claim mereka benar-benar masuk dan terlihat statusnya.</p></div>
+      <div class="impact-card structured glass"><span class="label">Lebih rapi</span><strong data-i18n="uImpact3T">Input dan history menjadi lebih tertata</strong><p data-i18n="uImpact3D">Data claim, bukti, remarks, dan hasil action admin tersusun lebih rapi dalam satu tempat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="container">
+    <div class="title-row reveal"><div><span class="eyebrow" data-i18n="demoEyebrow">Live product flow</span><h2 data-i18n="demoTitle">Alur produk dibuat agar orang langsung paham cara kerjanya</h2></div><p data-i18n="demoDesc">Flow ini mengikuti logika project: user membuka Claim Bonus, mengisi detail, melihat history, lalu admin memproses claim dan hasilnya kembali terlihat.</p></div>
+    <div class="demo-grid">
+      <div class="step-list reveal" id="steps">
+        <div class="step-card active" data-step="0"><div class="step-top"><span class="step-no">1</span><span class="preview-chip">User</span></div><h4 data-i18n="ds1t">Buka Claim Bonus</h4><p data-i18n="ds1d">Sidebar diarahkan ke Claim Bonus sehingga user langsung masuk ke form yang relevan.</p></div>
+        <div class="step-card" data-step="1"><div class="step-top"><span class="step-no">2</span><span class="preview-chip">Form</span></div><h4 data-i18n="ds2t">Isi detail bonus</h4><p data-i18n="ds2d">Form menampilkan detail seperti bonus type, member, nominal, slip, kode agen, dan remarks.</p></div>
+        <div class="step-card" data-step="2"><div class="step-top"><span class="step-no">3</span><span class="preview-chip">History</span></div><h4 data-i18n="ds3t">Lihat Claim History</h4><p data-i18n="ds3d">Setelah submit, claim dapat muncul di history lengkap dengan status dan hasil action.</p></div>
+        <div class="step-card" data-step="3"><div class="step-top"><span class="step-no">4</span><span class="preview-chip">Admin</span></div><h4 data-i18n="ds4t">Admin verifikasi & proses</h4><p data-i18n="ds4d">Admin memeriksa data claim, memberi remarks, menetapkan processed by, lalu mengatur status dan submit HQ.</p></div>
+        <div class="step-card" data-step="4"><div class="step-top"><span class="step-no">5</span><span class="preview-chip">Result</span></div><h4 data-i18n="ds5t">Status kembali ke user</h4><p data-i18n="ds5d">Status akhir maupun status proses akan tampil kembali pada Claim History user dengan tampilan yang lebih jelas.</p></div>
+      </div>
+      <div class="demo-shell glass reveal">
+        <div class="top"><span class="eyebrow" style="font-size:.72rem">Product Preview</span><div class="demo-controls"><span class="counter" id="counter">1 / 5</span><button class="icon-btn" id="prev">←</button><button class="icon-btn" id="next">→</button><label class="tiny-toggle"><input type="checkbox" id="auto" checked> Auto Mode</label></div></div>
+        <div class="demo-screen">
+          <div class="demo-frame active" data-frame="0"><div class="ui-frame"><div class="frame-head"><div><b>Claim Bonus Page</b><p>User masuk langsung ke halaman Claim Bonus.</p></div><span class="frame-pill gold">Step 1</span></div><div class="frame-screen"><aside class="frame-sidebar"><div class="frame-menu">Home</div><div class="frame-menu active">Claim Bonus</div><div class="frame-menu">Claim History</div><div class="frame-menu">Language</div><div class="frame-menu">View Mode</div></aside><div class="frame-content"><div class="frame-card"><b>Daftar Bonus Kategori</b><p>Tampilan panel user menampilkan pilihan bonus langsung di area Claim Bonus.</p></div><div class="frame-card"><b>Welcome Bonus</b><p>Form claim untuk bonus welcome user.</p></div><div class="frame-card"><b>Promo Syukuran</b><p>Claim bonus syukuran sesuai kategori project.</p></div><div class="frame-card"><b>CU Sport</b><p>Pilihan bonus khusus kategori sport.</p></div><div class="frame-card"><b>Lucky Money 88</b><p>Bonus khusus nominal tetap.</p></div><div class="frame-card"><b>Transfer Agen / Hello Friends</b><p>Kategori bonus lain juga ditampilkan di panel yang sama.</p></div></div></div></div></div>
+          <div class="demo-frame" data-frame="1"><div class="ui-frame"><div class="frame-head"><div><b>Welcome Bonus Form</b><p>Tampilan submit claim Welcome Bonus dari panel user.</p></div><span class="frame-pill gold">Step 2</span></div><div class="frame-content"><div class="frame-form"><div class="frame-card"><b>Bonus Type</b><p>Welcome Bonus</p></div><div class="frame-card"><b>Akun Member</b><p>SOYA21</p></div><div class="frame-card"><b>Kode Agen</b><p>DW32</p></div><div class="frame-card"><b>Foto Bukti</b><p>Tidak diperlukan</p></div><div class="frame-card"><b>Comment</b><p>User dapat menambahkan catatan saat submit.</p></div><div class="frame-card full"><b>Remarks</b><p>claim 28 dulu TQ</p></div></div></div></div></div>
+          <div class="demo-frame" data-frame="2"><div class="ui-frame"><div class="frame-head"><div><b>Claim History</b><p>User dapat melihat history claim dan perubahan status dari satu halaman.</p></div><span class="frame-pill blue">Step 3</span></div><div class="frame-content"><div class="frame-history"><div class="history-row"><b>#WB-240701 • SOYA21</b><span class="status-badge approved">Approved</span><span class="status-badge approved">HQ Approved</span></div><div class="history-row"><b>#WB-240698 • SOYA21</b><span class="status-badge process">On Process</span><span class="status-badge process">HQ On Process</span></div><div class="history-row"><b>#WB-240694 • SOYA21</b><span class="status-badge rejected">Rejected</span><span class="status-badge rejected">Need Revision</span></div></div><div class="comment-title">Comment User ↔ Admin</div><div class="comment-stack"><div class="chat user">User: Data claim Welcome Bonus sudah saya lengkapi.</div><div class="chat admin">Admin: Sudah dicek, claim sedang diproses ke tahap berikutnya.</div></div></div></div></div>
+          <div class="demo-frame" data-frame="3"><div class="ui-frame"><div class="frame-head"><div><b>Admin Verifikasi & Proses</b><p>Admin memeriksa data claim Welcome Bonus, menetapkan processed by, menambahkan remarks, lalu menyiapkan submit HQ dari Claim Management.</p></div><span class="frame-pill green">Step 4</span></div><div class="frame-screen"><aside class="frame-sidebar"><div class="frame-menu">Dashboard</div><div class="frame-menu active">Claim Management</div><div class="frame-menu">Submit HQ</div><div class="frame-menu">Owner Control</div></aside><div class="frame-content"><div class="history-row"><b>Claim #WB-240701</b><span>SOYA21 • DW32</span><span class="status-badge process">On Process</span></div><div class="history-row"><b>Processed By</b><span>ST I8</span><span class="status-badge approved">Assigned</span></div><div class="history-row"><b>Admin Remarks</b><span>Validasi data member Welcome Bonus</span><span class="status-badge approved">Saved</span></div><div class="history-row"><b>HQ Submission</b><span>Ready to submit HQ</span><span class="status-badge pending">Queue</span></div></div></div></div></div>
+          <div class="demo-frame" data-frame="4"><div class="ui-frame"><div class="frame-head"><div><b>Status Kembali ke User</b><p>Hasil proses admin dan HQ terlihat kembali pada Claim History user.</p></div><span class="frame-pill blue">Step 5</span></div><div class="frame-content"><div class="frame-card"><b>Status yang Terlihat</b><p>Pending • On Process • Approved • Rejected • HQ On Process • HQ Approved</p></div><div class="frame-card"><b>Update yang Mudah Dibaca</b><p>Status approved, rejected, on process, maupun hasil HQ tampil kembali dengan penjelasan yang lebih jelas di Claim History user.</p></div><div class="frame-card"><b>Dampak Operasional</b><p>User tidak perlu lagi membuka file terpisah untuk mengecek hasil claim, karena seluruh perkembangan proses sudah terlihat dari panel.</p></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="container">
+    <div class="title-row reveal"><div><span class="eyebrow" data-i18n="adminEyebrow">POV admin</span><h2 data-i18n="adminTitle">Panel admin membuat proses manual berubah menjadi lebih rapi</h2></div><p data-i18n="adminDesc">Kelebihan utamanya adalah data lebih mudah direview, salah input lebih berkurang, dan status proses lebih mudah dipantau.</p></div>
+    <div class="compare-grid">
+      <div class="compare-col before glass reveal">
+        <h3 data-i18n="adminBeforeTitle">Sebelum WebBonus</h3>
+        <div class="compare-list">
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ab1t">Claim masuk manual</b><p data-i18n="ab1d">Admin harus mengambil isi form secara manual sebelum diproses lebih lanjut.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ab2t">Rawan salah input</b><p data-i18n="ab2d">Kesalahan bonus type, kode agen, nominal, atau detail nota lebih mudah terjadi.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ab3t">Tracking tidak rapi</b><p data-i18n="ab3d">Sulit mengetahui claim mana yang sudah diproses, oleh admin siapa, dan status terkini.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✕</div><div><b data-i18n="ab4t">Follow-up tercecer</b><p data-i18n="ab4d">Comment dan catatan sering terpisah sehingga pengecekan ulang menjadi lebih sulit.</p></div></div>
+        </div>
+      </div>
+      <div class="compare-col after glass reveal">
+        <h3 data-i18n="adminAfterTitle">Sesudah WebBonus</h3>
+        <div class="compare-list">
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="aa1t2">Claim management lebih jelas</b><p data-i18n="aa1d2">Admin dapat melihat daftar claim, filter status, dan detail data dari satu panel.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="aa2t2">Action admin lebih lengkap</b><p data-i18n="aa2d2">Ada remarks, comment, on process, approve/reject, dan submit HQ.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="aa3t2">Processed by & status terlihat</b><p data-i18n="aa3d2">Setiap nota lebih mudah ditracking dari sisi proses dan admin yang menangani.</p></div></div>
+          <div class="compare-item"><div class="compare-icon">✓</div><div><b data-i18n="aa4t2">Siap menjadi report operasional</b><p data-i18n="aa4d2">Dashboard admin dapat merangkum approved, rejected, on process, dan total nilai approved.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="impact-grid reveal">
+      <div class="impact-card efficient glass"><span class="label">Lebih cepat</span><strong data-i18n="aImpact1T">Review tidak lagi berpindah-pindah tempat</strong><p data-i18n="aImpact1D">Admin memproses claim dari panel yang sama tanpa perlu ambil data manual berkali-kali.</p></div>
+      <div class="impact-card confident glass"><span class="label">Lebih aman</span><strong data-i18n="aImpact2T">Risiko salah input lebih rendah</strong><p data-i18n="aImpact2D">Karena field claim lebih terarah, kualitas data yang masuk ke admin juga lebih baik.</p></div>
+      <div class="impact-card structured glass"><span class="label">Lebih terkontrol</span><strong data-i18n="aImpact3T">Action dan tanggung jawab lebih jelas</strong><p data-i18n="aImpact3D">Status, remarks, comment, processed by, dan submit HQ dapat dipantau dari satu alur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="container">
+    <div class="workflow-hero glass reveal">
+      <div class="title-row" style="margin-bottom:0"><div><span class="eyebrow" data-i18n="workEyebrow">End-to-end workflow</span><h2 data-i18n="workTitle">Penjelasan inti project dalam satu alur</h2></div><p data-i18n="workDesc">Bagian ini menjadi ringkasan final proses kerja WebBonus: user submit lebih mudah, admin proses lebih rapi, dan hasilnya kembali terlihat dengan jelas.</p></div>
+      <div class="workflow-track">
+        <div class="workflow-card"><b>1</b><h4 data-i18n="w1t">User pilih bonus</h4><p data-i18n="w1d">Masuk ke Claim Bonus dan pilih kategori bonus yang dibutuhkan.</p></div>
+        <div class="workflow-card"><b>2</b><h4 data-i18n="w2t">Isi detail & bukti</h4><p data-i18n="w2d">Isi field, upload foto, dan tambahkan remarks bila diperlukan.</p></div>
+        <div class="workflow-card"><b>3</b><h4 data-i18n="w3t">Admin review</h4><p data-i18n="w3d">Claim dicek, diberi remarks/comment, lalu diputuskan action-nya.</p></div>
+        <div class="workflow-card"><b>4</b><h4 data-i18n="w4t">Submit HQ / status</h4><p data-i18n="w4d">Claim dapat masuk tahap HQ dengan status proses yang lebih jelas.</p></div>
+        <div class="workflow-card"><b>5</b><h4 data-i18n="w5t">History kembali terlihat</h4><p data-i18n="w5d">User melihat approved, rejected, on process, atau HQ status dari panel yang sama.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="actions">
+  <div class="container">
+    <div class="title-row reveal"><div><span class="eyebrow" data-i18n="actionsEyebrow">Actions</span><h2 data-i18n="actionsTitle">Fitur Utama WebBonus</h2></div><p data-i18n="actionsDesc">Ringkasan fungsi utama dari sisi user, admin, serta dashboard report yang membantu monitoring operasional.</p></div>
+    <div class="action-layout">
+      <div class="action-hub reveal">
+        <div class="group">
+          <div class="action-group"><h4>👤 User Panel</h4><ul><li><span>•</span><div><b data-i18n="acU1T">Submit claim</b> — <span data-i18n="acU1D">pilih bonus, isi detail, upload bukti, dan kirim claim.</span></div></li><li><span>•</span><div><b data-i18n="acU2T">Claim History</b> — <span data-i18n="acU2D">lihat history claim serta hasil action admin dan HQ.</span></div></li><li><span>•</span><div><b data-i18n="acU3T">Comment & remarks</b> — <span data-i18n="acU3D">ikuti komunikasi tindak lanjut dari panel.</span></div></li></ul></div>
+          <div class="action-group"><h4>🛠️ Admin Panel</h4><ul><li><span>•</span><div><b data-i18n="acA1T">Review & filter</b> — <span data-i18n="acA1D">lihat claim masuk, filter status, dan cek detail lengkap.</span></div></li><li><span>•</span><div><b data-i18n="acA2T">Process action</b> — <span data-i18n="acA2D">on process, approve/reject, remarks, comment, submit HQ.</span></div></li><li><span>•</span><div><b data-i18n="acA3T">Processed by</b> — <span data-i18n="acA3D">tracking admin yang menangani tiap nota.</span></div></li></ul></div>
+          <div class="action-group"><h4>📊 Control & Report</h4><ul><li><span>•</span><div><b data-i18n="acR1T">Dashboard summary</b> — <span data-i18n="acR1D">approved, rejected, on process, dan total claim terlihat lebih cepat.</span></div></li><li><span>•</span><div><b data-i18n="acR2T">Operational visibility</b> — <span data-i18n="acR2D">membantu owner/atasan melihat alur sistem dengan lebih jelas.</span></div></li><li><span>•</span><div><b data-i18n="acR3T">Report base</b> — <span data-i18n="acR3D">menjadi dasar untuk summary harian dan laporan berikutnya.</span></div></li></ul></div>
+        </div>
+      </div>
+      <div class="action-visual reveal">
+        <span class="eyebrow" style="font-size:.74rem" data-i18n="avEyebrow">Alur fungsi</span>
+        <div class="flow-diagram">
+          <div class="flow-node"><span class="mini">01 • User Submit</span><b data-i18n="av1T">Masuk & isi claim</b><p data-i18n="av1D">User masuk ke Claim Bonus, mengisi detail sesuai bonus, lalu mengirim claim dari panel.</p></div>
+          <div class="flow-node"><span class="mini">02 • Claim Masuk</span><b data-i18n="av2T">History langsung tercatat</b><p data-i18n="av2D">Setelah submit, claim langsung tercatat di history beserta status awalnya.</p></div>
+          <div class="flow-node"><span class="mini">03 • Admin Process</span><b data-i18n="av3T">Review, remarks, submit HQ</b><p data-i18n="av3D">Admin memeriksa claim, menambahkan catatan, menentukan action, lalu submit ke tahap berikutnya.</p></div>
+          <div class="flow-node"><span class="mini">04 • Report & Result</span><b data-i18n="av4T">Status & dashboard terlihat</b><p data-i18n="av4D">Status user kembali terlihat dan dashboard admin dapat merangkum performa operasional.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="value">
+  <div class="container">
+    <div class="title-row reveal"><div><span class="eyebrow" data-i18n="coreEyebrow">Core Value</span><h2 data-i18n="coreTitle">Core Value WEBBONUS</h2></div><p data-i18n="coreDesc">Ringkasan nilai operasional dari project WebBonus yang sudah berjalan: proses lebih jelas, kerja manual berkurang, dan kontrol admin lebih kuat.</p></div>
+    <div class="core-layout">
+      <div class="core-card reveal"><span class="k">Alur Operasional</span><b data-i18n="cv1t">Proses lebih jelas dari awal sampai akhir</b><p data-i18n="cv1d">User tahu harus masuk ke mana, admin tahu harus memproses apa, dan status akhir kembali terlihat dengan jelas.</p></div>
+      <div class="core-card reveal"><span class="k">Efisiensi Kerja</span><b data-i18n="cv2t">Beban kerja manual berkurang</b><p data-i18n="cv2d">Panel membantu mengurangi kegiatan cek file berat, input ulang, dan follow-up yang tercecer di luar sistem.</p></div>
+      <div class="core-card reveal"><span class="k">Kontrol Admin</span><b data-i18n="cv3t">Kontrol admin dan report menjadi lebih kuat</b><p data-i18n="cv3d">Remarks, comment, processed by, submit HQ, serta dashboard summary memperkuat kontrol operasional harian.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="closing">
+  <div class="container reveal">
+    <div class="closing-card">
+      <div class="closing-wrap">
+        <div class="closing-copy">
+          <span class="eyebrow" data-i18n="closingEyebrow">Kesimpulan Akhir</span>
+          <h2 data-i18n="closingTitle">WebBonus membuat claim lebih <span class="hl-gold">mudah</span>, proses lebih <span class="hl-blue">rapi</span>, dan status lebih <span class="hl-green">transparan</span>.</h2>
+          <div class="closing-list">
+            <div class="closing-line"><b>User</b><span>Claim, history, status, dan comment berada di satu tempat sehingga user lebih mudah mengikuti alur.</span></div>
+            <div class="closing-line"><b>Admin</b><span>Review, action, submit HQ, dan dashboard berada dalam satu panel sehingga kontrol proses menjadi lebih rapi.</span></div>
+            <div class="closing-line"><b>Result</b><span>Operasional menjadi lebih mudah dijelaskan, lebih cepat ditracking, dan lebih siap untuk kebutuhan report.</span></div>
+          </div>
+        </div>
+        <div class="closing-badges">
+          <div class="closing-pill"><div><b data-i18n="closeP1T">User Experience</b><span data-i18n="closeP1D">Claim lebih mudah • status lebih jelas • history lebih rapi</span></div></div>
+          <div class="closing-pill"><div><b data-i18n="closeP2T">Admin Control</b><span data-i18n="closeP2D">Review lebih aman • action lebih lengkap • tracking lebih jelas</span></div></div>
+          <div class="closing-pill"><div><b data-i18n="closeP3T">Operational Value</b><span data-i18n="closeP3D">Lebih siap untuk dashboard, summary, dan penjelasan ke tim lain</span></div></div>
+        </div>
+      </div>
+      <div class="final-signoff"><div class="final-logo">IX</div><div class="final-team">IX-ST TEAM</div><div class="final-thanks">Thank You</div></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+const zh = {
+heroEyebrow:'內部禮金申請平台', heroTitle1:'WebBonus 串起', heroTitle2:'user、admin 與 HQ 流程', heroIntro:'WebBonus 是一個把 user、admin 與 HQ 流程連成單一工作流的數位面板。', heroP1T:'Claim 更有方向', heroP1D:'表單、上傳證明、remarks 與 history 都集中在同一個 panel。', heroP2T:'Status 更清楚', heroP2D:'Pending、On Process、Approved、Rejected 到 HQ 結果都更容易查看。', heroP3T:'Admin 更容易控管', heroP3D:'Review、remarks、comment、processed by 與 submit HQ 都在 admin panel 中完成。', heroP4T:'可做監控與摘要', heroP4D:'Admin dashboard 可查看 claim 數量、approved、rejected 與每日處理概況。',
+previewUserTitle:'User Panel 預覽', previewUserSub:'Claim Bonus 為啟用狀態 — 不是 Home', userPreviewFormTitle:'WELCOME BONUS CLAIM', userPreviewFormDesc:'欄位依 bonus 類型整理，更容易填寫。', userPreviewUpload1:'上傳照片 / 證明', userPreviewUpload1d:'若 bonus 需要證明，可直接上傳。', userPreviewUpload2:'備註與留言', userPreviewUpload2d:'User 可留下補充說明，並在系統中接收 admin 回覆。', previewAdminTitle:'Admin Panel 預覽', previewAdminSub:'Dashboard 與報表摘要 — 側欄對應 admin panel', adminPreviewTitle:'營運報表摘要', adminPreviewDesc:'Dashboard 可快速查看每日 claim、approved、rejected 與已核准金額。', reportChartTitle:'每日 claim 活動',
+overviewEyebrow:'Project overview', overviewTitle:'讓這個 project 更有吸引力的重點', overviewDesc:'這個 project 不只是把 form 變成 panel，而是讓 submit、status 與 admin control 都更清楚。', ov1t:'輸入更有方向', ov1d:'不是泛指標準化，而是依照 bonus 類型設計欄位，讓 user 不容易填錯。', ov2t:'History 與 status 更清楚', ov2d:'Claim History 可查看歷史申請與相關狀態。', ov3t:'支援 comment 與 remarks', ov3d:'User 與 admin 的跟進內容更容易集中管理。', ov4t:'Admin process 更可控', ov4d:'Review、processed by、approve/reject 與 submit HQ 在同一流程內完成。', overviewSideEyebrow:'Dashboard report', overviewReportTitle:'Admin panel 也能成為報表基礎', overviewReportDesc:'透過 admin sidebar 的 dashboard，可以整理每日 claim 數量、approved/rejected、on process 與核准總值。', or1:'已成功處理的 claim 數量', or2:'被拒絕的 claim 數量', or3:'仍在處理中的 claim', or4:'已核准的總金額',
+userEyebrow:'User 視角', userTitle:'User panel 的優勢，從與手動方式比較時最明顯', userDesc:'對 user 來說，這個 project 最明顯的價值是：輸入更簡單、history 更清楚、status 更透明。', userBeforeTitle:'導入前', ub1t:'手動申請較繁瑣', ub1d:'User 需要填寫手動表單，也比較容易搞不清楚要填什麼。', ub2t:'沒有清楚的 history', ub2d:'申請後，沒有一個清晰頁面可以回看自己的 claim。', ub3t:'Status 不透明', ub3d:'Claim 是否成功送出、是否正在處理，往往不夠明確。', ub4t:'查 HQ 很沒效率', ub4d:'常常要打開多個很重的檔案才能知道結果。', userAfterTitle:'導入後', ua1t2:'Panel 更容易使用', ua1d2:'Bonus type、detail、photo 與 remarks 都在 panel 內完成。', ua2t2:'Claim History 更清楚', ua2d2:'User 可在同一頁回看所有曾經送出的 claim。', ua3t2:'即時狀態更容易看懂', ua3d2:'Pending、On Process、Approved、Rejected 與 HQ 結果都看得更清楚。', ua4t2:'有 user ↔ admin comment', ua4d2:'需要補件或修改時，可以直接從系統內溝通。', uImpact1T:'查詢 status 更省時間', uImpact1D:'User 不需要一直開其他檔案確認處理進度。', uImpact2T:'每次 claim 都更有把握', uImpact2D:'因為 claim 是否進入流程與目前狀態都能在 panel 看到。', uImpact3T:'資料與 history 更整齊', uImpact3D:'Claim、證明、remarks 與 action 記錄都集中管理。',
+demoEyebrow:'Live product flow', demoTitle:'用產品流程快速說明系統怎麼運作', demoDesc:'這個 flow 貼近現有 project 邏輯：從 Claim Bonus、History，到 Admin Review 與結果回到 user。', ds1t:'打開 Claim Bonus', ds1d:'Sidebar 直接定位到 Claim Bonus，而不是停在 Home。', ds2t:'填寫 bonus 詳細資料', ds2d:'表單包含 bonus type、member、nominal、slip、kode agen 與 remarks。', ds3t:'查看 Claim History', ds3d:'送出後，claim 會進入 history 並顯示後續狀態。', ds4t:'Admin review claim', ds4d:'Admin 檢查資料、加入 remarks/comment，並處理下一步。', ds5t:'狀態回到 user', ds5d:'User 可看到 approved、rejected、on process 或 HQ on process。',
+adminEyebrow:'Admin 視角', adminTitle:'Admin panel 讓原本手動的流程變得更整齊', adminDesc:'從 admin 角度來看，最大的改變是 review 更集中、錯誤更少、tracking 更清楚。', adminBeforeTitle:'導入前', ab1t:'Claim 手動進來', ab1d:'Admin 需要先整理手動 form 的內容，再繼續處理。', ab2t:'容易輸入錯誤', ab2d:'Bonus type、kode agen、nominal 或 note 等細節比較容易出錯。', ab3t:'Tracking 不夠完整', ab3d:'很難快速知道哪筆 claim 已處理、由誰處理、目前處理到哪一步。', ab4t:'Follow-up 容易分散', ab4d:'Comment 與備註不一定集中，查回歷史比較麻煩。', adminAfterTitle:'導入後', aa1t2:'Claim management 更清楚', aa1d2:'可直接查看 claim list、狀態與詳細資料。', aa2t2:'Admin action 更完整', aa2d2:'Remarks、comment、on process、approve/reject 與 submit HQ 都可從 panel 完成。', aa3t2:'Processed by 與 status 可見', aa3d2:'每一筆 note 的處理人與處理階段更容易追蹤。', aa4t2:'可成為營運報表基礎', aa4d2:'Dashboard 能整理 approved、rejected、on process 與核准總值。', aImpact1T:'Review 更集中', aImpact1D:'Admin 不用反覆到不同地方取資料再處理。', aImpact2T:'輸入風險更低', aImpact2D:'Claim 資料更有方向，減少錯誤發生。', aImpact3T:'Action 與責任更明確', aImpact3D:'Remarks、comment、processed by 與 submit HQ 都更容易追蹤。',
+workEyebrow:'End-to-end workflow', workTitle:'用一條流程講清楚整個 project', workDesc:'這裡濃縮了 WebBonus 的核心：user submit 更容易、admin process 更整齊，結果也會回到 history。', w1t:'User 選 bonus', w1d:'進入 Claim Bonus 並選擇目標 bonus 類型。', w2t:'填寫資料與證明', w2d:'輸入欄位、上傳圖片，必要時加上 remarks。', w3t:'Admin review', w3d:'Admin 檢查內容，加入 remarks / comment，並決定後續動作。', w4t:'Submit HQ / 更新狀態', w4d:'符合條件的 claim 進入 HQ 階段，並更新流程狀態。', w5t:'History 回到 user', w5d:'Approved / Rejected / On Process / HQ status 都能在同一 panel 看到。',
+actionsEyebrow:'Available actions', actionsTitle:'功能不是單純列清單，而是能快速理解用途', actionsDesc:'從 user、admin 到 control/report，功能被整理成容易理解的結構。', acU1T:'送出 claim', acU1D:'選 bonus、填資料、上傳證明並提交。', acU2T:'Claim History', acU2D:'查看歷史 claim 以及 admin / HQ 處理結果。', acU3T:'Comment 與 remarks', acU3D:'跟進回覆或補充說明都可在 panel 內完成。', acA1T:'Review 與篩選', acA1D:'查看 claim、依狀態過濾、檢查詳細資料。', acA2T:'處理動作', acA2D:'On Process、Approve/Reject、Remarks、Comment、Submit HQ。', acA3T:'Processed by', acA3D:'追蹤哪位 admin 正在處理每一筆 note。', acR1T:'Dashboard summary', acR1D:'快速看到 approved、rejected、on process 與 total claim。', acR2T:'Operational visibility', acR2D:'幫助 owner / 管理層更容易理解系統運作。', acR3T:'Report base', acR3D:'作為每日 summary 與後續報表的基礎。', avEyebrow:'Alur fungsi', av1T:'User submit flow', av1D:'從進入 panel、填資料、送出 claim 到查看 history，一條線就能理解。', av2T:'Admin processing', av2D:'Admin 直接 review、處理 claim，並更新後續進度。', av3T:'Status visibility', av3D:'User 不必再翻找多個檔案即可看到狀態。', av4T:'Dashboard report', av4D:'管理層能從 dashboard 快速看到營運摘要。',
+coreEyebrow:'Core value', coreTitle:'這個 project 最真實、最核心的價值', coreDesc:'這些價值都來自目前已在運行的 panel 邏輯，而不是單純概念。', cv1t:'從一開始到最後都更清楚', cv1d:'User 知道從哪裡申請，admin 知道如何處理，結果也能回到 user 面板。', cv2t:'減少手動負擔', cv2d:'減少反覆開啟大型檔案、人工追蹤與資訊分散的成本。', cv3t:'控制力與報表能力更強', cv3d:'Remarks、comment、processed by、submit HQ 與 dashboard summary，讓日常管理更扎實。',
+closingEyebrow:'Closing', closingTitle:'WebBonus 不是單純的表單，而是讓申請、處理、與狀態回傳都更清楚的工作面板。', closingDesc:'對 user 來說，它讓 claim 更簡單、history 更透明；對 admin 來說，它讓 review 與 control 更集中、更容易追蹤。這也是為什麼它適合作為可持續發展的營運型專案來介紹。', closeP1T:'User Experience', closeP1D:'Claim 更簡單 • Status 更清楚 • History 更整齊', closeP2T:'Admin Control', closeP2D:'Review 更安全 • Action 更完整 • Tracking 更清楚', closeP3T:'Operational Value', closeP3D:'更適合 dashboard、summary 與向其他團隊說明'
+};
+
+document.querySelectorAll('.reveal').forEach(el=>{new IntersectionObserver((entries, obs)=>{entries.forEach(e=>{if(e.isIntersecting){el.classList.add('visible');obs.disconnect();}})},{threshold:.14}).observe(el);});
+const links=[...document.querySelectorAll('#navLinks a')]; const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const l=links.find(a=>a.getAttribute('href')==='#'+e.target.id);if(l)l.classList.add('active');}})},{rootMargin:'-40% 0px -50% 0px'}).observe(document.body);
+sections.forEach(s=>new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active')); const l=links.find(a=>a.getAttribute('href')==='#'+e.target.id); if(l)l.classList.add('active');}})},{rootMargin:'-38% 0px -50% 0px'}).observe(s));
+window.addEventListener('scroll', ()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('bar').style.width=((window.scrollY/(h||1))*100)+'%';},{passive:true});
+const stepCards=[...document.querySelectorAll('.step-card')]; const frames=[...document.querySelectorAll('.demo-frame')]; let idx=0; let timer=null;
+const counter=document.getElementById('counter'); function setStep(i){idx=(i+frames.length)%frames.length; stepCards.forEach((c,n)=>c.classList.toggle('active',n===idx)); frames.forEach((f,n)=>f.classList.toggle('active',n===idx)); counter.textContent=`${idx+1} / ${frames.length}`;}
+stepCards.forEach(c=>c.addEventListener('click',()=>setStep(Number(c.dataset.step)))); document.getElementById('prev').onclick=()=>setStep(idx-1); document.getElementById('next').onclick=()=>setStep(idx+1);
+function runAuto(){ clearInterval(timer); if(!document.getElementById('auto').checked) return; timer=setInterval(()=>{const r=document.getElementById('demo').getBoundingClientRect(); if(r.top<window.innerHeight*.72 && r.bottom>window.innerHeight*.28) setStep(idx+1); }, 5000);} document.getElementById('auto').addEventListener('change',runAuto); setStep(0); runAuto();
+const tr=document.querySelectorAll('[data-i18n]'); document.getElementById('langSwitch').addEventListener('change', e=>{const use=e.target.value==='zh'?zh:null; tr.forEach(el=>{const k=el.dataset.i18n; if(use&&use[k]) el.innerHTML=use[k]; if(!use){ location.reload(); }});});
+</script>
+</body></html>
